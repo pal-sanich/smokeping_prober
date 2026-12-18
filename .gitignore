@@ -4,3 +4,6 @@ smokeping_prober
 /.release
 /.tarballs
 /vendor
+
+#
+build.sh

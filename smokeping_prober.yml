@@ -1,10 +1,21 @@
 ---
 targets:
-- hosts:
-  - localhost
-  interval: 1s # Duration, Default 1s.
-  network: ip # One of ip, ip4, ip6. Default: ip (automatic IPv4/IPv6)
-  protocol: icmp # One of icmp, udp. Default: icmp (Requires privileged operation)
-  size: 56 # Packet data size in bytes. Default 56 (Range: 24 - 65535)
-  source: 127.0.1.1 # Souce IP address to use. Default: None (automatic selection)
-  tos: 0x00 # Packet ToS field in decimal, hexadecimal or binary format. Default: 0 (Range: 0-255)
+  - name: uplinks
+    interval: 1s
+    median_horizon: 5m
+    median_warmup: 30s
+    labels:
+      region: Europe
+      src: Bucharest
+    hosts:
+      - host: 1.3.5.7
+        labels:
+          isp: Wnet
+          city: Warsaw
+      - host: 2.4.6.8
+        interval: 500ms
+        tos: 0
+        labels:
+          isp: Starnet
+          city: Warsaw
+#

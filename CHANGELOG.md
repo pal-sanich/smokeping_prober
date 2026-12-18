@@ -1,9 +1,30 @@
-## master / unreleased
+## 0.11.0-median.1 / 2026-12-18
 
-* [CHANGE]
-* [FEATURE]
-* [ENHANCEMENT]
-* [BUGFIX]
+Fork of SuperQ/smokeping_prober at 234d0bf (0.11.0). See README.md for details.
+
+* [CHANGE] New config format: `hosts` is a list of objects (`host`, optional
+  per-host settings and `labels`); target groups get an optional `name`.
+  The group-level single `host` key is removed.
+* [CHANGE] Config is parsed in strict mode: unknown keys are errors.
+* [CHANGE] Hosts given on the command line are ignored; targets come only from
+  the config file. `--ping.size`, `--ping.tos` and `--privileged` no longer
+  affect probes; set `size`, `tos` and `protocol` in the config instead.
+* [CHANGE] Default `--buckets` changed to
+  `0.01,0.02,0.03,0.04,0.05,0.075,0.1,0.15,0.2,0.25,0.3,0.4,0.5,0.75,1.0,1.5`.
+* [CHANGE] Remove automaxprocs; Go 1.25+ sets GOMAXPROCS from cgroup limits.
+* [FEATURE] Every probe parameter (`interval`, `network`, `protocol`, `size`,
+  `source`, `tos`, `median_horizon`, `median_warmup`) can be set on a group
+  and overridden per host; labels are merged, host values win.
+* [FEATURE] Per-host streaming median of RTT, exported as
+  `smokeping_response_median_seconds`. Tuned by `median_horizon` (time to
+  follow a 2x change, default 5m) and `median_warmup` (default 30s).
+* [FEATURE] New histogram `smokeping_response_ratio` of RTT divided by the
+  median; buckets set with `--ratio-buckets`.
+* [ENHANCEMENT] Config is validated before it is applied; a reload with an
+  invalid config keeps the previous one running.
+* [ENHANCEMENT] Probe start splay takes per-host intervals into account.
+* [BUGFIX] Labels defined only on a host (not on its group) were dropped
+  from metrics.
 
 ## 0.12.0 / 2026-06-10
 

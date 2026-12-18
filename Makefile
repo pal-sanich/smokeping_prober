@@ -11,7 +11,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-DOCKER_REPO       ?= superque
+DOCKER_ARCHS      ?= amd64
+DOCKER_REPO       ?= livevision
 DOCKER_IMAGE_NAME ?= smokeping-prober
 
 include Makefile.common
+
+# Fork: keep authors' own copyright lines; only require that a header exists.
+.PHONY: check_license
+check_license:
+	@echo ">> checking license header (fork policy)"
+	@licRes=$$(for file in $$(git ls-files '*.go' ':!:vendor/*'); do \
+		awk 'NR<=3' $$file | grep -Eq "(Copyright|generated|GENERATED)" || echo $$file; \
+	done); \
+	if [ -n "$${licRes}" ]; then \
+		echo "license header checking failed:"; echo "$${licRes}"; \
+		exit 1; \
+	fi
